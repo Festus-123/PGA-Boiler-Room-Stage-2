@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .active {
+            background-color: rgb(2, 196, 2);
+            color: white;
+        }
+        .active:hover {
+            background-color: rgb(2, 196, 2);
+        }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center bg-blue-50">
+    <div
+      class="background-white flex flex-col gap-6 bg-white p-8 rounded-md w-full max-w-lg shadow-sm"
+    >
+      <h2 class="text-xl font-bold text-center">Feedback Form</h2>
+
+      <form id="contactForm">
+
+        <p id="error-message" class="text-red-400 font-bold tracking-wider text-center text-xs"></p>
+
+        <div class="form-group mb-4 flex flex-col gap-1">
+          <label>Name</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            placeholder="Enter your name"
+            required
+            class="border outline-none p-4 rounded-xl"
+          />
+        </div>
+
+        <div class="form-group flex flex-col gap-1 mb-4">
+          <label>Phone Number</label>
+
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="08012345678"
+            inputmode="numeric"
+            maxlength="14"
+            minlength="10"
+            required
+            class="border outline-none p-4 rounded-xl"
+          />
+
+          <small class="text-xs text-gray-400"
+            >Phone number must be between 10 and 14 digits.</small
+          >
+        </div>
+
+        <div class="form-group mb-4 flex flex-col gap-1">
+          <label>First features</label>
+          <select
+            type="text"
+            name="name"
+            id="name"
+            required
+            class="border outline-none p-4 rounded-xl text-gray-600"
+          >
+          <option value="">Select your first feature used</option>
+          <option value="Herdbase Ai Assistant">Herdbase Ai Assistant</option>
+          <option value="Search feature">Search feature</option>
+          <option value="Register livestock">Register livestock</option>
+          <option value="Calendar and Schedular">Calendar and Schedular</option>
+          <option value="Finance Record sales">Finance Record sales</option>
+          <option value="other">others</option>
+        </select>
+        </div>
+
+        <div class="form-group mb-4 flex flex-col gap-1">
+          <label>Comment</label>
+
+          <textarea
+            name="comment"
+            id="comment"
+            placeholder="Write your comment..."
+            required
+            class="border outline-none p-4 rounded-xl resize-none min-h-30"
+          ></textarea>
+        </div>
+
+        <div class="form-group mb-4 flex flex-col gap-4 p-4">
+          <p>Rate this platform</p>
+          <div class="rating-container flex items-center justify-between">
+            <div
+              class="rating-circle border rounded-full p-2 w-10 h-10 text-center cursor-pointer"
+            >
+              1
+            </div>
+            <div
+              class="rating-circle border rounded-full p-2 w-10 h-10 text-center cursor-pointer"
+            >
+              2
+            </div>
+            <div
+              class="rating-circle border rounded-full p-2 w-10 h-10 text-center cursor-pointer"
+            >
+              3
+            </div>
+            <div
+              class="rating-circle border rounded-full p-2 w-10 h-10 text-center cursor-pointer"
+            >
+              4
+            </div>
+            <div
+              class="rating-circle border rounded-full p-2 w-10 h-10 text-center cursor-pointer"
+            >
+              5
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="p-4 text-center bg-green-400 hover:bg-green-600 text-white w-full"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <script>
+      const contactForm = document.getElementById("contactForm");
+      const name = document.getElementById("name");
+      const phone = document.getElementById("phone");
+      const comment = document.getElementById("comment");
+      const thankYouMessage = document.getElementById("message");
+      const errorMessage = document.getElementById("error-message");
+
+      const ratings = document.querySelectorAll(".rating-circle");
+    // console.log(ratings); // checking to see if classlist is being added
+
+    let isRated = false;
+
+      ratings.forEach((rating, index) => {
+        rating.addEventListener("click", () => {
+            isRated = true;
+          if(rating.textContent == 1){
+            ratings[0].classList.add("active")
+          }else if (rating.textContent == 2){
+            ratings[0].classList.add("active")
+            ratings[1].classList.add("active")
+        }else if (rating.textContent == 3){
+            ratings[0].classList.add("active")
+            ratings[1].classList.add("active")
+            ratings[2].classList.add("active")
+        }else if(rating.textContent == 4){
+            ratings[0].classList.add("active")
+            ratings[1].classList.add("active")
+            ratings[2].classList.add("active")
+            ratings[3].classList.add("active")
+        }else {
+            ratings[0].classList.add("active")
+            ratings[1].classList.add("active")
+            ratings[2].classList.add("active")
+            ratings[3].classList.add("active")
+            ratings[4].classList.add("active")
+        }
+        });
+      });
+
+      contactForm?.addEventListener("submit", function (e) {
+        e.preventDefault();
+        console.log("Hi there");
+        console.log("Name:", name.value);
+
+        if (
+          !name?.value.trim() ||
+          !phone?.value.trim() ||
+          !comment?.value.trim() ||
+          !isRated
+        ) {
+          return errorMessage.textContent = "All field are required to submit feedback"
+        }
+        return (thankYouMessage.innerHTML = `
+            <div class="absolute bg-black/40 inset-0 z-999 flex items-center justify-center">
+                <div class="bg-white max-w-sm rounded-lg p-8">
+                    <h1 class="text-2xl"> <strong class="italic font-bold tracking-wider">Thank you!</strong> for choosng heardbase360</h>
+                </div>
+            </div>
+                ${setTimeout(
+                  () =>
+                    (thankYouMessage.innerHTML = `
+                    <div class="absolute bg-black/40 inset-0 z-999 flex items-center justify-center">
+                        <div class="bg-white max-w-sm rounded-lg p-8">
+                            <h1 class="text-2xl"> <strong class="italic font-bold tracking-wider">Thank you!</strong> as you don choose heardbase360</h>
+                        </div>
+                    </div>
+                    `),
+                  1200,
+                )}
+
+                ${setTimeout(
+                  () =>
+                    (thankYouMessage.innerHTML = `
+                    <div class="absolute bg-black/40 inset-0 z-999 flex items-center justify-center">
+                        <div class="bg-white max-w-sm rounded-lg p-8">
+                            <h1 class="text-2xl"> <strong class="italic font-bold tracking-wider">Mun gode!</strong>  da zabar Herdbase360.</h>
+                        </div>
+                    </div>
+                    `),
+                  2500,
+                )}
+        `);
+      });
+    </script>
+  </body>
+</html>
